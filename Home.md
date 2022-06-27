@@ -1,0 +1,1 @@
+Welcome to the Fig wiki! Here you can find all documentation related to Fig.
