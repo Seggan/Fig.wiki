@@ -14,4 +14,4 @@ The final form of the Hello, World! program becomes:
 ```
 @&\wP^S`d
 ```
-where the `@` begins the string, `&\wP^S`d` is the compressed form of `Hello, World!`, and the closing quote is omitted. There *is* a third way of making this shorter, but that I will leave until we get to the niladic operator section.
+where the `@` begins the string, `&\wP^S\`d` is the compressed form of `Hello, World!`, and the closing quote is omitted. There *is* a third way of making this shorter, but that I will leave until we get to the niladic operator section.
