@@ -37,3 +37,13 @@ In the syntax of most functional languages, the above statement would become
 (print "Your number plus three is:" (+ (int (input "Type a number:")) 3))
 ```
 Note how the names are the functions are moved into the parentheses, and spaces replace commas. Note also how the `+` operator has been demoted (promoted? :P) to a function, like everything else. This is the style used by most derivatives of The One Functional Programming Language That Started It All™, Lisp.
+
+Fig is basically a heavily shortened Lisplike. First, I removed all the spaces I could. This is actually perfectly legal in most Lisplikes. Then I shortened the function names to one character:
+```
+(p"Your number plus three is:"(+(i(?"Type a number:"))3))
+```
+This is basically [tinylisp](https://github.com/dloscutoff/tinylisp2). As I did not want to make a language identical to another, I went further. Just how much parenthesization can be removed? As I found out, the following can still be correctly parsed:
+```
+p"Your number plus three is:"+i?"Type a number:"3
+```
+*This*, is what the syntax of Fig is all about.
