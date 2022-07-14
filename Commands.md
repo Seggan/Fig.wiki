@@ -6,7 +6,7 @@ newline - Closes all functions and begins a new top level function. Return value
 #! - Take the program's input, irrespective of context
 m! (1) - (num) factorial!
 " - String literal
-# - Misc digraph char
+\# - Misc digraph char
 $ (1) - (any) reverse
 % (2) - (num, num) mod, (str, any) replace % in a with b
 & (2) - (num, num) bitwise AND
