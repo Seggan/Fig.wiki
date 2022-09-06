@@ -57,7 +57,7 @@ Constants are what they say they are: a constant value. In Fig, there are three 
 ```
 "This is a string"
 ```
-As mentioned before, you can omit the closing quote at the end of a file. There are also compressed strings, which are simply a shorter version of normal strings.
+As mentioned before, you can omit the closing quote at the end of a file. There are also compressed strings, which are simply a shorter version of normal strings. If you need a single character string, you can use `/`. `/A` is the string `"A"`.
 
 Numbers are simply written as numbers: `12345`. Decimal literals are also supported: `123.456`. If you wish to write two numbers in a row, put a space between them:
 ```
@@ -85,6 +85,9 @@ There is no dedicated list syntax in Fig, but there are operators that construct
 Here, the variadic operator `` ` `` takes a variable number of arguments, ending with a `)`. This code will construct the list `[1, 2, 3, 4, "abc", 5.6]`. There are two more list-constructing operators: `W` takes one argument and returns a single-element list, and `w` takes two arguments and returns a two-element list. There is also `:` that makes a two-element list with one argument.
 
 There are two ways to write function literals in Fig. One is `'`. It is technically a monadic operator that returns a function reference to its argument. The code `'+1` will return a function that, when called, calls `+1`. The other one is `@`. `@` returns a function reference to the *next operator*. `@+1` is parsed as `@+ 1`. The function, when called, will call `+`, *not* `+1`.
+
+## Comments
+Comments are written using `#`, a space after, and they continue to the end of the line. `#abc` is not a comment, but `# abc` is.
 
 # The Operators
 (Continued later I ran out of time)
