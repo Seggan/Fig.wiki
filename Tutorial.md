@@ -1,4 +1,6 @@
-So you want to learn Fig? That's great! This tutorial is still incomplete, as the language itself is incomplete, but it should give you a beginning of a grasp on it.
+So you want to learn Fig? That's great! Just follow this tutorial and you'll be a Fig whiz in no time.
+
+# Introduction
 
 ## Hello, World!
 Here is Fig's version of the customary `Hello, World!`:
@@ -7,16 +9,16 @@ Here is Fig's version of the customary `Hello, World!`:
 ```
 This is simple, right? Right. This is the golfiest solution, right? Wrong. There are at least two things you can do to this to make it shorter:
 1. Closing quotes are not required if they are at the end of a line. The code now becomes `"Hello, World!`
-2. As in many other golfing languages, there is a method of string compression. Unlike normal strings, compressed strings start with an `@` (they still end with a quote).
+2. As in many other golfing languages, there is a method of string compression. Unlike normal strings, compressed strings start with a `D` (they still end with a quote).
 
 The final form of the Hello, World! program becomes:
 ```
-@&\wP^S`d
+D&\wP^S`d
 ```
-where the `@` begins the string, ``&\wP^S`d`` is the compressed form of `Hello, World!`, and the closing quote is omitted. There *is* a third way of making this shorter, but that I will leave until we get to the niladic operator section.
+where the `D` begins the string, ``&\wP^S`d`` is the compressed form of `Hello, World!`, and the closing quote is omitted. There *is* a third way of making this shorter, but that I will leave until we get to the niladic operator section.
 
 ## A Primer on Functional Programming
-Fig uses a functional, prefix code paradigm. Prefix is easy to understand: all operators come before their arguments. For example, instead of saying `1 + 1 = 2`, you would say `= 2 + 1 1`. Simple, right? Functional is slightly harder to understand. In this section I will attemp to explain the functional programming paradigm.
+Fig uses a functional, prefix code paradigm. Prefix is easy to understand: all operators come before their arguments. For example, instead of saying `1 + 1 = 2`, you would say `= 2 + 1 1`. Simple, right? Functional is slightly harder to understand. In this section I will attempt to explain the functional programming paradigm.
 
 The functional programming paradigm is defined by Wikipedia as:
 ```
@@ -32,7 +34,7 @@ you would write
 ```
 print("Your number plus three is:", int(input("Type a number:")) + 3)
 ```
-In the syntax of most functional languages, the above statement would become
+In the syntax of the Lisp family of functional languages, the above statement would become
 ```
 (print "Your number plus three is:" (+ (int (input "Type a number:")) 3))
 ```
@@ -47,3 +49,32 @@ This is basically [tinylisp](https://github.com/dloscutoff/tinylisp2). As I did 
 p"Your number plus three is:"+i?"Type a number:"3
 ```
 *This*, is what the syntax of Fig is all about.
+
+## The Syntax
+A Fig program fundamentally consists of two elements: function calls and constants. Functions have something called "arity", which is simply the number of arguments the function has. There are certain terms for certain arity functions: a "niladic" function takes no arguments, a "monadic" function takes one argument, and "dyadic" and "triadic" functions take two and three arguments, respectively. Some functions take a variable number of arguments; those are called "variadic" functions. The argument lists are ended with a `)`. All functions in Fig return exactly one value.
+
+Constants are what they say they are: a constant value. In Fig, there are three constant types: strings, numbers, and *function references*. A string is text enclosed in quotes:
+```
+"This is a string"
+```
+As mentioned before, you can omit the closing quote at the end of a file. There are also compressed strings, which are simply a shorter version of normal strings.
+
+Numbers are simply written as numbers: `12345`. Decimal literals are also supported: `123.456`. If you wish to write two numbers in a row, put a space between them:
+```
+1234 12345.678
+```
+Leading zeros are parsed as separate numbers. Function literals will be discussed later.
+
+When parsing a program, Fig attempts to satisfy all the arity requirements of the operators (Fig's builtin functions) it encounters. For example, assuming `a` is monadic and `b` is dyadic, Fig will parse the program `ba12b13` as
+```
+(b (a 12) (b 13))
+```
+and not
+```
+(b (a 12)) (b 13)
+```
+
+## Data Types
+Fig has four data types: strings, numbers, lists, and functions. Like other functional languages, functions are first-class objects, and can be passed around and used like other data types. We already saw how to write strings and numbers, so let's take a look at how to look at how to write the other two.
+
+There is no dedicated list syntax in Fig, but there are variadic operators that construct lists. (Continued later I ran out of time)
