@@ -73,8 +73,18 @@ and not
 ```
 (b (a 12)) (b 13)
 ```
+If an arity requirement cannot be met, the parser will insert implicit inputs.
 
 ## Data Types
 Fig has four data types: strings, numbers, lists, and functions. Like other functional languages, functions are first-class objects, and can be passed around and used like other data types. We already saw how to write strings and numbers, so let's take a look at how to look at how to write the other two.
 
-There is no dedicated list syntax in Fig, but there are variadic operators that construct lists. (Continued later I ran out of time)
+There is no dedicated list syntax in Fig, but there are operators that construct lists. The principal one is the variadic operator `` ` ``:
+```
+`1 2 3 4 "abc" 5.6)
+```
+Here, the variadic operator `` ` `` takes a variable number of arguments, ending with a `)`. This code will construct the list `[1, 2, 3, 4, "abc", 5.6]`. There are two more list-constructing operators: `W` takes one argument and returns a single-element list, and `w` takes two arguments and returns a two-element list. There is also `:` that makes a two-element list with one argument.
+
+There are two ways to write function literals in Fig. One is `'`. It is technically a monadic operator that returns a function reference to its argument. The code `'+1` will return a function that, when called, calls `+1`. The other one is `@`. `@` returns a function reference to the *next operator*. `@+1` is parsed as `@+ 1`. The function, when called, will call `+`, *not* `+1`.
+
+# The Operators
+(Continued later I ran out of time)
