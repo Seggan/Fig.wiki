@@ -90,4 +90,13 @@ There are two ways to write function literals in Fig. One is `'`. It is technica
 Comments are written using `#`, a space after, and they continue to the end of the line. `#abc` is not a comment, but `# abc` is.
 
 # The Operators
-(Continued later I ran out of time)
+## I/O
+I/O is similar to I/O in other languages: it is implicit. As mentioned before, implicit input is taken is there are not enough arguments to satisfy the arity of the operator. Input can also be taken explicitly, with the niladic operator `x`. To demonstrate implicit input, consider the following program:
+```
++
+```
+As the `+` operator does not have enough arguments given to it, this program is equivalent to
+```
++xx
+```
+Input is cyclic: the first time input is obtained the first input is given, the second time the second input, etc. If, for example, the input operator is invoked for the fourth time and there are only three inputs, the first input will be given again. The fifth time, the second input, and so on. It is also contextual: invoking it in the program gets the program's input, and invoking it in a function gets the function's inputs.
