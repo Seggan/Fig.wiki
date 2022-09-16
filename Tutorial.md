@@ -19,7 +19,7 @@ D'!>N]JyR
 ```
 [Try it online!](https://fig.fly.dev/#WyJEJyE+Tl1KeVIiLCIiXQ==)
 
-Where the `D` begins the string, ``&\wP^S`d`` is the compressed form of `Hello, World!`, and the closing quote is omitted. There *is* a third way of making this shorter, but that I will leave until we get to the niladic operator section.
+Where the `D` begins the string, ``'!>N]JyR`` is the compressed form of `Hello, World!`, and the closing quote is omitted. There *is* a third way of making this shorter, but that I will leave until we get to the niladic operator section.
 
 ## A Primer on Functional Programming
 Fig uses a functional, prefix code paradigm. Prefix is easy to understand: all operators come before their arguments. For example, instead of saying `1 + 1 = 2`, you would say `= 2 + 1 1`. Simple, right? Functional is slightly harder to understand. In this section I will attempt to explain the functional programming paradigm.
