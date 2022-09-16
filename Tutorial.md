@@ -7,15 +7,19 @@ Here is Fig's version of the customary `Hello, World!`:
 ```
 "Hello, World!"
 ```
+[Try it online!](https://fig.fly.dev/#WyJcIkhlbGxvLCBXb3JsZCFcIiIsIiJd)
+
 This is simple, right? Right. This is the golfiest solution, right? Wrong. There are at least two things you can do to this to make it shorter:
-1. Closing quotes are not required if they are at the end of a line. The code now becomes `"Hello, World!`
+1. Closing quotes are not required if they are at the end of a line. The code now becomes `"Hello, World!` ([Try it online!](https://fig.fly.dev/#WyJcIkhlbGxvLCBXb3JsZCEiLCIiXQ==))
 2. As in many other golfing languages, there is a method of string compression. Unlike normal strings, compressed strings start with a `D` (they still end with a quote).
 
 The final form of the Hello, World! program becomes:
 ```
-D&\wP^S`d
+D'!>N]JyR
 ```
-where the `D` begins the string, ``&\wP^S`d`` is the compressed form of `Hello, World!`, and the closing quote is omitted. There *is* a third way of making this shorter, but that I will leave until we get to the niladic operator section.
+[Try it online!](https://fig.fly.dev/#WyJEJyE+Tl1KeVIiLCIiXQ==)
+
+Where the `D` begins the string, ``&\wP^S`d`` is the compressed form of `Hello, World!`, and the closing quote is omitted. There *is* a third way of making this shorter, but that I will leave until we get to the niladic operator section.
 
 ## A Primer on Functional Programming
 Fig uses a functional, prefix code paradigm. Prefix is easy to understand: all operators come before their arguments. For example, instead of saying `1 + 1 = 2`, you would say `= 2 + 1 1`. Simple, right? Functional is slightly harder to understand. In this section I will attempt to explain the functional programming paradigm.
@@ -82,6 +86,8 @@ There is no dedicated list syntax in Fig, but there are operators that construct
 ```
 `1 2 3 4 "abc" 5.6)
 ```
+[Try it online!](https://fig.fly.dev/#WyJgMSAyIDMgNCBcImFiY1wiIDUuNikiLCIiXQ==)
+
 Here, the variadic operator `` ` `` takes a variable number of arguments, ending with a `)`. This code will construct the list `[1, 2, 3, 4, "abc", 5.6]`. There are two more list-constructing operators: `W` takes one argument and returns a single-element list, and `w` takes two arguments and returns a two-element list. There is also `:` that makes a two-element list with one argument.
 
 There are two ways to write function literals in Fig. One is `'`. It is technically a monadic operator that returns a function reference to its argument. The code `'+1` will return a function that, when called, calls `+1`. The other one is `@`. `@` returns a function reference to the *next operator*. `@+1` is parsed as `@+ 1`. The function, when called, will call `+`, *not* `+1`.
@@ -99,4 +105,19 @@ As the `+` operator does not have enough arguments given to it, this program is 
 ```
 +xx
 ```
-Input is cyclic: the first time input is obtained the first input is given, the second time the second input, etc. If, for example, the input operator is invoked for the fourth time and there are only three inputs, the first input will be given again. The fifth time, the second input, and so on. It is also contextual: invoking it in the program gets the program's input, and invoking it in a function gets the function's inputs.
+Input is cyclic: the first time input is obtained the first input is given, the second time the second input, etc. If, for example, the input operator is invoked for the fourth time and there are only three inputs, the first input will be given again. The fifth time, the second input, and so on. It is also contextual: invoking it in the program gets the program's input, and invoking it in a function gets the function's input. To get the program's input regardless of context, use `#x`. You can also get the full input list using `#X`.
+
+Output is also implicit. The last value returned is the value that is printed. This typically means the leftmost function. You can also explicitly print using the monadic operator `,`. That operator prints with a trailing newline. If you do not need a trailing newline, use `;` for printing instead.
+
+## List Manipulation
+Being a functional language, list manipulation is well supported by Fig. The three main methods of manipulation are mapping, filtering, and reducing.
+
+Mapping in Fig is done with the `M` operator. It takes any object and a function, and maps the function over the object. Here is a simple example:
+```
+M`1 2 3 4 5)'*+
+```
+[Try it online!](https://fig.fly.dev/#WyJNYDEgMiAzIDQgNSknKisiLCIiXQ==)
+
+Let's dissect this. First, you can see that `M` is invoked on the list `[1, 2, 3, 4, 5]` and on the function (evident by the `'`) `*+`. The operator applies the function on every element of the list, and returns a new list with the changed elements. In this case, the function first adds the number to itself, them multiplies it by itself. `1` is turned into (`(1 + 1) * 1`) `2`, `2`, into (`(2 + 2) * 2`) `8`, etc. The end result is the list `[2, 8, 18, 32, 50]`.
+
+TBC
